@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>朱永華 / Agustinus Yongki — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page & Surfaces */
+      --background: #f9fbfe;
+      --surface: #ffffff;
+      --surface-container-low: #f3f6fb;
+      --surface-container: #e9eff7;
+      --surface-container-high: #dde6f2;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --contact-bg: #f1f7f4;
+      --footer-bg: #13211b;
+      --footer-text: #f3f7f4;
+      --footer-muted: #b6c9bf;
+
+      /* Ink */
+      --on-surface: #182026;
+      --on-surface-variant: #4f5b66;
+      --on-dark: #ffffff;
+
+      /* Rules & Borders */
+      --outline: #ced8e4;
+      --outline-variant: #e3eaf2;
+
+      /* Festive & Brand Accents */
+      --primary: #d42426;               /* Christmas Red */
+      --primary-hover: #b81b1d;
+      --on-primary: #ffffff;
+      --primary-soft: rgba(212, 36, 38, 0.1);
+      --primary-glow: rgba(212, 36, 38, 0.28);
+
+      --secondary: #165b33;             /* Pine Green */
+      --secondary-hover: #104627;
+      --on-secondary: #ffffff;
+      --secondary-soft: rgba(22, 91, 51, 0.1);
+      --secondary-glow: rgba(22, 91, 51, 0.24);
+
+      --gold: #f8b229;                  /* Holiday Gold */
+      --gold-soft: rgba(248, 178, 41, 0.18);
+      --gold-glow: rgba(248, 178, 41, 0.55);
+
+      --teal: #00d9c0;                  /* Accent Teal */
+      --teal-deep: #007d6e;
+      --teal-soft: rgba(0, 217, 192, 0.16);
+      --teal-glow: rgba(0, 217, 192, 0.45);
+
+      /* Semantic */
+      --positive: #165b33;
+      --warning: #f8b229;
+      --error: #d42426;
+      --focus: #165b33;
+
+      /* Project Gradients */
+      --grad-project-1: linear-gradient(135deg, #d42426 0%, #f8b229 100%);
+      --grad-project-2: linear-gradient(135deg, #165b33 0%, #00d9c0 100%);
+      --grad-project-3: linear-gradient(135deg, #182026 0%, #d42426 55%, #f8b229 100%);
+      --grad-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(24, 32, 38, 0.22) 100%);
+      --grad-avatar-ring: conic-gradient(from 0deg, #d42426, #f8b229, #165b33, #00d9c0, #d42426);
+      --grad-garland: linear-gradient(90deg, #165b33 0%, #d42426 35%, #f8b229 68%, #00d9c0 100%);
+      --grad-contact-card: linear-gradient(145deg, #ffffff 0%, #f4faf6 100%);
+
+      /* Typography */
+      --font-headline: 'Noto Sans TC', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+
+      /* Type Scale */
+      --display-size: clamp(2.35rem, 1.8rem + 2.2vw, 3.5rem);
+      --headline-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Radii */
+      --rounded-sm: 0.75rem;
+      --rounded-md: 1rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Shadows & Effects */
+      --shadow-sm: 0 4px 14px rgba(24, 32, 38, 0.05);
+      --shadow-md: 0 10px 30px rgba(24, 32, 38, 0.08);
+      --shadow-lg: 0 18px 42px rgba(24, 32, 38, 0.12);
+      --shadow-nav: 0 4px 20px rgba(24, 32, 38, 0.06);
+      --shadow-red: 0 10px 26px rgba(212, 36, 38, 0.28);
+      --shadow-green: 0 10px 26px rgba(22, 91, 51, 0.22);
+      --shadow-gold: 0 0 14px rgba(248, 178, 41, 0.75);
+      --shadow-teal: 0 0 14px rgba(0, 217, 192, 0.7);
+      --shadow-snow: 0 2px 6px rgba(24, 32, 38, 0.08);
+      --card-surface-overlay: rgba(255, 255, 255, 0.92);
+      --pill-light-overlay: rgba(255, 255, 255, 0.22);
+      --pill-light-border: rgba(255, 255, 255, 0.45);
+      --svg-glass-fill: rgba(255, 255, 255, 0.24);
+      --svg-glass-fill-strong: rgba(255, 255, 255, 0.36);
+      --svg-glass-stroke: rgba(255, 255, 255, 0.68);
+      --svg-glass-soft: rgba(255, 255, 255, 0.78);
+      --wire-stroke: rgba(22, 91, 51, 0.35);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 460ms;
+      --nav-height: 68px;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+    }
+    a {
+      color: inherit;
+    }
+
+    /* Focus Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* ===========================
+       Keyframes: Float, Drift, Snow, Twinkle, Shake/Jiggle
+       =========================== */
+    @keyframes snowfall {
+      0% {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.78;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(28px, 108vh, 0) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(0, -12px, 0) rotate(3deg);
+      }
+    }
+
+    @keyframes driftGentle {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(-3deg);
+      }
+      33% {
+        transform: translate3d(8px, -10px, 0) rotate(2deg);
+      }
+      66% {
+        transform: translate3d(-6px, -6px, 0) rotate(-1deg);
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.88);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.16);
+      }
+    }
+
+    @keyframes lightPulse {
+      0%, 100% {
+        opacity: 0.62;
+        transform: scale(0.92);
+        filter: brightness(0.92);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+        filter: brightness(1.22);
+      }
+    }
+
+    @keyframes spinOrbit {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spinReverse {
+      from {
+        transform: rotate(360deg);
+      }
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes jiggle {
+      0% { transform: translateY(-4px) scale(1.03) rotate(0deg); }
+      20% { transform: translateY(-5px) scale(1.04) rotate(-3deg); }
+      40% { transform: translateY(-5px) scale(1.04) rotate(3deg); }
+      60% { transform: translateY(-4px) scale(1.03) rotate(-2deg); }
+      80% { transform: translateY(-4px) scale(1.03) rotate(1.5deg); }
+      100% { transform: translateY(-4px) scale(1.03) rotate(0deg); }
+    }
+
+    @keyframes cardWiggle {
+      0% { transform: translateY(-6px) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-0.8deg); }
+      55% { transform: translateY(-8px) rotate(0.8deg); }
+      80% { transform: translateY(-7px) rotate(-0.35deg); }
+      100% { transform: translateY(-7px) rotate(0deg); }
+    }
+
+    @keyframes skillShake {
+      0% { transform: translateY(-4px) scale(1.06) rotate(0deg); }
+      25% { transform: translateY(-6px) scale(1.07) rotate(-2.5deg); }
+      50% { transform: translateY(-6px) scale(1.07) rotate(2.5deg); }
+      75% { transform: translateY(-5px) scale(1.06) rotate(-1.2deg); }
+      100% { transform: translateY(-5px) scale(1.06) rotate(0deg); }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===========================
+       Ambient Festive Backdrop
+       =========================== */
+    .festive-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -6vh;
+      color: var(--teal-deep);
+      opacity: 0.35;
+      font-size: 1rem;
+      user-select: none;
+      animation: snowfall var(--fall-dur, 14s) linear infinite;
+      animation-delay: var(--fall-delay, 0s);
+      text-shadow: var(--shadow-snow);
+    }
+
+    .snowflake--gold {
+      color: var(--gold);
+    }
+
+    .snowflake--red {
+      color: var(--primary);
+      opacity: 0.25;
+    }
+
+    .ambient-decor {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.22;
+      animation: driftGentle 7s ease-in-out infinite;
+    }
+
+    .ambient-decor--star {
+      color: var(--gold);
+      opacity: 0.45;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+
+    /* ===========================
+       Fixed Navigation Bar
+       =========================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-nav);
+      z-index: 1000;
+    }
+
+    .navbar-garland {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--grad-garland);
+    }
+
+    .navbar-lights {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      padding-inline: var(--space-md);
+    }
+
+    .bulb {
+      width: 9px;
+      height: 11px;
+      border-radius: 50% 50% 60% 60%;
+      display: inline-block;
+      animation: lightPulse 2.2s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .bulb--red {
+      background: var(--primary);
+      box-shadow: var(--shadow-red);
+      animation-delay: 0s;
+    }
+    .bulb--gold {
+      background: var(--gold);
+      box-shadow: var(--shadow-gold);
+      animation-delay: 0.45s;
+    }
+    .bulb--green {
+      background: var(--secondary);
+      box-shadow: var(--shadow-green);
+      animation-delay: 0.9s;
+    }
+    .bulb--teal {
+      background: var(--teal);
+      box-shadow: var(--shadow-teal);
+      animation-delay: 1.35s;
+    }
+
+    .navbar-inner {
+      max-width: 1180px;
+      height: 100%;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      transition: transform var(--dur-short) var(--ease-bounce), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-logo:hover {
+      color: var(--primary);
+      animation: jiggle 0.45s var(--ease-out);
+    }
+
+    .nav-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--primary);
+      background-color: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .nav-link--cta {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-link--cta:hover,
+    .nav-link--cta.is-active {
+      background-color: var(--secondary-hover);
+      color: var(--on-secondary);
+      animation: jiggle 0.45s var(--ease-out);
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-sm);
+      background: var(--surface);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .nav-toggle:hover {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      animation: jiggle 0.4s var(--ease-out);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-md);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      z-index: 999;
+      transform: translateY(-16px);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: transform var(--dur-short) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out),
+                  visibility var(--dur-short) var(--ease-out);
+    }
+
+    .mobile-menu.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .mobile-menu .nav-link {
+      width: 100%;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* ===========================
+       Layout Shell & Section Rhythm
+       =========================== */
+    main {
+      position: relative;
+      z-index: 1;
+      padding-top: var(--nav-height);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    section {
+      scroll-margin-top: calc(var(--nav-height) + 18px);
+      position: relative;
+    }
+
+    .section-block {
+      padding-block: var(--space-3xl);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto var(--space-2xl);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: var(--label-size);
+      margin-bottom: var(--space-md);
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .section-title-accent {
+      display: inline-flex;
+      align-items: center;
+      transition: transform var(--dur-short) var(--ease-bounce);
+      cursor: default;
+    }
+
+    .section-title-accent:hover {
+      animation: jiggle 0.45s var(--ease-out);
+    }
+
+    .section-subtitle {
+      margin: var(--space-md) auto 0;
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+    }
+
+    /* Festive Garland Section Divider */
+    .festive-divider {
+      max-width: 960px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      position: relative;
+    }
+
+    .festive-divider-line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--outline), transparent);
+      border-radius: var(--rounded-full);
+    }
+
+    .festive-divider-ornaments {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .divider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      animation: lightPulse 2.4s ease-in-out infinite;
+    }
+
+    .divider-dot--red { background: var(--primary); }
+    .divider-dot--gold { background: var(--gold); animation-delay: 0.4s; }
+    .divider-dot--green { background: var(--secondary); animation-delay: 0.8s; }
+    .divider-dot--teal { background: var(--teal); animation-delay: 1.2s; }
+
+    /* ===========================
+       Hero Section
+       =========================== */
+    .hero-section {
+      padding-block: var(--space-2xl) var(--space-3xl);
+      overflow: hidden;
+    }
+
+    .hero-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2xl);
+    }
+
+    .hero-content {
+      flex: 1 1 56%;
+      max-width: 640px;
+      animation: fadeUp var(--dur-long) var(--ease-out) both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-lg);
+      animation: floatSlow 3.8s ease-in-out infinite;
+      cursor: default;
+    }
+
+    .hero-badge:hover {
+      animation: jiggle 0.45s var(--ease-out);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .hero-title-highlight {
+      color: var(--primary);
+      display: inline-block;
+    }
+
+    .hero-subhead {
+      margin: var(--space-md) 0 0;
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+
+    .hero-bio {
+      margin: var(--space-lg) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      line-height: 1.72;
+    }
+
+    .hero-actions {
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Buttons with Hover Jiggle/Shake */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-red);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: var(--shadow-lg);
+      animation: jiggle 0.48s var(--ease-out);
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-green);
+      animation: jiggle 0.48s var(--ease-out);
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Hero Avatar & Festive Orbits */
+    .hero-visual {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: clamp(270px, 32vw, 370px);
+      height: clamp(270px, 32vw, 370px);
+      animation: fadeUp var(--dur-long) var(--ease-out) 120ms both;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--rounded-full);
+      border: 2px dashed var(--secondary);
+      opacity: 0.32;
+      animation: spinOrbit 28s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit-ring--inner {
+      inset: 16px;
+      border-color: var(--primary);
+      border-style: dashed;
+      opacity: 0.35;
+      animation: spinReverse 20s linear infinite;
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 78%;
+      height: 78%;
+      border-radius: var(--rounded-full);
+      padding: 6px;
+      background: var(--grad-avatar-ring);
+      box-shadow: var(--shadow-lg);
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      background: var(--surface-container-low);
+      border: 4px solid var(--surface);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--rounded-full);
+    }
+
+    .avatar-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 2.25rem;
+      text-align: center;
+      padding: var(--space-md);
+    }
+
+    .avatar-fallback-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .orbit-ornament {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+      z-index: 2;
+    }
+
+    .orbit-ornament:hover {
+      animation: jiggle 0.45s var(--ease-out);
+      box-shadow: var(--shadow-gold);
+      transform: scale(1.16);
+    }
+
+    .orbit-ornament--1 {
+      top: 4%;
+      right: 10%;
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+    .orbit-ornament--2 {
+      bottom: 8%;
+      left: 6%;
+      animation: driftGentle 4.4s ease-in-out infinite 0.5s;
+    }
+    .orbit-ornament--3 {
+      top: 16%;
+      left: 2%;
+      width: 36px;
+      height: 36px;
+      font-size: 1rem;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .orbit-ornament--4 {
+      bottom: 14%;
+      right: 4%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.1rem;
+      animation: floatSlow 4.1s ease-in-out infinite 0.9s;
+    }
+
+    /* ===========================
+       Projects Section
+       =========================== */
+    .projects-section {
+      background-color: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .project-card {
+      background: var(--surface);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .project-card:hover {
+      animation: cardWiggle 0.52s var(--ease-out);
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold);
+    }
+
+    .project-banner {
+      height: 192px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: var(--space-lg);
+    }
+
+    .project-banner--1 { background: var(--grad-project-1); }
+    .project-banner--2 { background: var(--grad-project-2); }
+    .project-banner--3 { background: var(--grad-project-3); }
+
+    .project-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--grad-overlay);
+      pointer-events: none;
+    }
+
+    .project-banner-graphic {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .project-card:hover .project-banner-graphic {
+      transform: scale(1.06) rotate(-1.5deg);
+    }
+
+    .project-festive-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--pill-light-overlay);
+      border: 1px solid var(--pill-light-border);
+      backdrop-filter: blur(6px);
+      color: var(--on-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .project-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .project-desc {
+      margin: var(--space-sm) 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tech-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tech-tag:hover {
+      background: var(--secondary-soft);
+      transform: translateY(-2px);
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .project-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      animation: jiggle 0.45s var(--ease-out);
+    }
+
+    .project-feedback {
+      margin-top: var(--space-sm);
+      font-size: 0.82rem;
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.25em;
+    }
+
+    /* ===========================
+       Skills Section (Icon Wall)
+       =========================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .skill-cell {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-md);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      animation: floatSlow 4.8s ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .skill-cell:hover,
+    .skill-cell:focus-visible {
+      animation: skillShake 0.48s var(--ease-out);
+      transform: translateY(-5px) scale(1.06);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .skill-icon-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--rounded-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .skill-cell:hover .skill-icon-badge {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    .skill-icon-badge--red {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .skill-icon-badge--green {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .skill-icon-badge--gold {
+      background: var(--gold-soft);
+      color: var(--on-surface);
+    }
+    .skill-icon-badge--teal {
+      background: var(--teal-soft);
+      color: var(--teal-deep);
+    }
+
+    .skill-name {
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    /* ===========================
+       Contact Section & Footer
+       =========================== */
+    .contact-section {
+      background: var(--contact-bg);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .contact-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--grad-contact-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-xl);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card-ornament {
+      position: absolute;
+      font-size: 1.75rem;
+      opacity: 0.85;
+      animation: floatSlow 4.2s ease-in-out infinite;
+      cursor: default;
+    }
+
+    .contact-card-ornament--left {
+      top: 18px;
+      left: 22px;
+    }
+
+    .contact-card-ornament--right {
+      bottom: 18px;
+      right: 22px;
+      animation-delay: 0.8s;
+    }
+
+    .contact-card-ornament:hover {
+      animation: jiggle 0.45s var(--ease-out);
+    }
+
+    .contact-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--on-surface);
+    }
+
+    .contact-invite {
+      margin: var(--space-md) auto var(--space-xl);
+      max-width: 48ch;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 52px;
+      padding: var(--space-md) var(--space-2xl);
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: var(--shadow-red);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn-email:hover {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-lg);
+      animation: jiggle 0.48s var(--ease-out);
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .contact-email-display {
+      margin-top: var(--space-lg);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--secondary);
+      word-break: break-all;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .footer-greeting {
+      margin: 0;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: var(--footer-muted);
+      font-size: 0.92rem;
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--teal);
+      color: var(--footer-bg);
+      animation: jiggle 0.45s var(--ease-out);
+      transform: translateY(-3px);
+    }
+
+    /* ===========================
+       Responsive Breakpoints
+       =========================== */
+    @media (max-width: 992px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .skills-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-toggle {
+        display: inline-flex;
+      }
+      .hero-layout {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: var(--space-xl);
+      }
+      .hero-content {
+        align-items: center;
+      }
+      .hero-bio {
+        margin-inline: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-block {
+        padding-block: var(--space-2xl);
+      }
+      .hero-section {
+        padding-block: var(--space-xl) var(--space-2xl);
+      }
+      .contact-card {
+        padding: var(--space-xl) var(--space-lg);
+      }
+      .navbar-inner {
+        padding-inline: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Ambient Christmas Snowflakes, Stars & Floating Ornaments -->
+  <div class="festive-backdrop" aria-hidden="true">
+    <span class="snowflake" style="left: 5%; --fall-dur: 13s; --fall-delay: -2s;">❄</span>
+    <span class="snowflake snowflake--gold" style="left: 14%; --fall-dur: 17s; --fall-delay: -6s;">✦</span>
+    <span class="snowflake" style="left: 23%; --fall-dur: 15s; --fall-delay: -9s;">❅</span>
+    <span class="snowflake snowflake--red" style="left: 34%; --fall-dur: 18s; --fall-delay: -4s;">❆</span>
+    <span class="snowflake" style="left: 46%; --fall-dur: 12s; --fall-delay: -7s;">❄</span>
+    <span class="snowflake snowflake--gold" style="left: 57%; --fall-dur: 16s; --fall-delay: -11s;">✧</span>
+    <span class="snowflake" style="left: 68%; --fall-dur: 14s; --fall-delay: -3s;">❅</span>
+    <span class="snowflake snowflake--red" style="left: 79%; --fall-dur: 19s; --fall-delay: -8s;">❄</span>
+    <span class="snowflake" style="left: 88%; --fall-dur: 15s; --fall-delay: -5s;">❆</span>
+    <span class="snowflake snowflake--gold" style="left: 94%; --fall-dur: 13s; --fall-delay: -1s;">✦</span>
+
+    <span class="ambient-decor" style="top: 18%; left: 4%; font-size: 1.8rem;">🎄</span>
+    <span class="ambient-decor ambient-decor--star" style="top: 24%; right: 6%; font-size: 1.5rem;">✨</span>
+    <span class="ambient-decor" style="top: 52%; left: 3%; font-size: 1.6rem; animation-delay: 1.2s;">🎁</span>
+    <span class="ambient-decor" style="top: 64%; right: 4%; font-size: 1.7rem; animation-delay: 0.7s;">🌿</span>
+    <span class="ambient-decor ambient-decor--star" style="top: 82%; left: 8%; font-size: 1.4rem; animation-delay: 1.6s;">⭐</span>
+  </div>
+
+  <!-- Fixed Navigation Bar -->
+  <nav id="navbar" class="navbar" aria-label="Main navigation">
+    <div class="navbar-garland" aria-hidden="true"></div>
+    <div class="navbar-lights" aria-hidden="true">
+      <span class="bulb bulb--red"></span>
+      <span class="bulb bulb--gold"></span>
+      <span class="bulb bulb--green"></span>
+      <span class="bulb bulb--teal"></span>
+      <span class="bulb bulb--red"></span>
+      <span class="bulb bulb--gold"></span>
+      <span class="bulb bulb--green"></span>
+      <span class="bulb bulb--teal"></span>
+      <span class="bulb bulb--red"></span>
+      <span class="bulb bulb--gold"></span>
+      <span class="bulb bulb--green"></span>
+      <span class="bulb bulb--teal"></span>
+    </div>
+
+    <div class="navbar-inner">
+      <a href="#top" class="nav-logo">
+        <span class="nav-logo-badge" aria-hidden="true">🎄</span>
+        <span>朱永華/Agustinus Yongki</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link nav-link--cta">Contact</a></li>
+      </ul>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+        onclick="toggleMobileMenu()"
+      >
+        <svg id="icon-hamburger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg id="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <a href="#projects" class="nav-link" onclick="closeMobileMenu()">Projects</a>
+    <a href="#skills" class="nav-link" onclick="closeMobileMenu()">Skills</a>
+    <a href="#contact" class="nav-link nav-link--cta" onclick="closeMobileMenu()">Contact</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span aria-hidden="true">🎁</span>
+              <span>👋 Welcome to my portfolio</span>
+              <span aria-hidden="true">🌿</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I'm <span class="hero-title-highlight">朱永華/Agustinus Yongki</span>
+            </h1>
+
+            <p class="hero-subhead">
+              Agustinus Yongki — MSCM student, minimalist builder, and practical advisor.
+            </p>
+
+            <p class="hero-bio">
+              I’m Agustinus Yongki (朱永華), a Marketing and Supply Chain Management (MSCM) student at Overseas Chinese University. I enjoy working out, exploring phones and computers, and helping others choose the right gadgets or set practical fitness goals. Driven by a minimalist mindset, I combine AI-assisted web building, video editing, office tools, and design to keep life, spaces, and projects clean and organized.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">
+                <span aria-hidden="true">✉️</span>
+                <span>Contact Me</span>
+              </a>
+              <a href="#projects" class="btn btn-secondary">
+                <span aria-hidden="true">🎄</span>
+                <span>View Projects</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="orbit-ring" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring--inner" aria-hidden="true"></div>
+
+            <span class="orbit-ornament orbit-ornament--1" title="Holiday Cheer" aria-hidden="true">🎅</span>
+            <span class="orbit-ornament orbit-ornament--2" title="Christmas Gift" aria-hidden="true">🎁</span>
+            <span class="orbit-ornament orbit-ornament--3" title="Sparkling Star" aria-hidden="true">⭐</span>
+            <span class="orbit-ornament orbit-ornament--4" title="Winter Snowflake" aria-hidden="true">❄️</span>
+
+            <div class="avatar-frame">
+              <div class="avatar-inner">
+                <img
+                  src="1.jpg"
+                  alt="朱永華/Agustinus Yongki"
+                  class="avatar-img"
+                  onerror="handleAvatarError(this)"
+                >
+                <div id="avatar-fallback" class="avatar-fallback" aria-hidden="true">
+                  <span>朱永華</span>
+                  <span class="avatar-fallback-sub">Agustinus Yongki</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Festive Divider -->
+    <div class="festive-divider" aria-hidden="true">
+      <div class="festive-divider-line"></div>
+      <div class="festive-divider-ornaments">
+        <span class="divider-dot divider-dot--red"></span>
+        <span class="divider-dot divider-dot--gold"></span>
+        <span class="divider-dot divider-dot--green"></span>
+        <span class="divider-dot divider-dot--teal"></span>
+      </div>
+      <div class="festive-divider-line"></div>
+    </div>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-block projects-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span aria-hidden="true">🎄</span>
+            <span>Featured Work &amp; Practice</span>
+          </div>
+          <h2 class="section-title">
+            <span class="section-title-accent" aria-hidden="true">🎁</span>
+            <span>My Projects</span>
+            <span class="section-title-accent" aria-hidden="true">🎄</span>
+          </h2>
+          <p class="section-subtitle">
+            Clean digital tools, intentional living systems, and practical gadget and fitness guidance.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="project-banner project-banner--1">
+              <span class="project-festive-tag" aria-hidden="true">✨ Web &amp; AI</span>
+              <div class="project-banner-graphic" aria-hidden="true">
+                <svg width="160" height="110" viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="12" y="10" width="136" height="90" rx="14" fill="var(--svg-glass-fill)" stroke="var(--svg-glass-stroke)" stroke-width="2"/>
+                  <circle cx="28" cy="24" r="4" fill="var(--on-dark)"/>
+                  <circle cx="40" cy="24" r="4" fill="var(--svg-glass-soft)"/>
+                  <circle cx="52" cy="24" r="4" fill="var(--pill-light-border)"/>
+                  <rect x="24" y="40" width="54" height="44" rx="8" fill="var(--svg-glass-fill-strong)"/>
+                  <rect x="88" y="42" width="46" height="10" rx="5" fill="var(--on-dark)"/>
+                  <rect x="88" y="58" width="38" height="8" rx="4" fill="var(--svg-glass-soft)"/>
+                  <rect x="88" y="72" width="28" height="12" rx="6" fill="var(--secondary)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Project 1: AI-Built Web Projects</h3>
+              <p class="project-desc">
+                Building clean, functional web pages and tools with the help of AI.
+              </p>
+              <div class="project-tags">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+              <a href="#" class="project-btn" onclick="showProjectNote(event, 1)">
+                <span>View project</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <div id="project-note-1" class="project-feedback" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <div class="project-banner project-banner--2">
+              <span class="project-festive-tag" aria-hidden="true">🌿 Minimalist</span>
+              <div class="project-banner-graphic" aria-hidden="true">
+                <svg width="160" height="110" viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="18" y="18" width="124" height="74" rx="14" fill="var(--svg-glass-fill)" stroke="var(--svg-glass-stroke)" stroke-width="2"/>
+                  <rect x="30" y="32" width="44" height="46" rx="8" fill="var(--svg-glass-fill-strong)"/>
+                  <rect x="84" y="32" width="46" height="20" rx="6" fill="var(--svg-glass-soft)"/>
+                  <rect x="84" y="58" width="46" height="20" rx="6" fill="var(--pill-light-border)"/>
+                  <circle cx="52" cy="55" r="10" fill="var(--gold)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Project 2: Minimalist Living &amp; Space Management</h3>
+              <p class="project-desc">
+                Practicing intentional minimalism and keeping personal spaces organized and clutter-free.
+              </p>
+              <div class="project-tags">
+                <span class="tech-tag">Space Design</span>
+                <span class="tech-tag">Organization</span>
+                <span class="tech-tag">Productivity</span>
+              </div>
+              <a href="#" class="project-btn" onclick="showProjectNote(event, 2)">
+                <span>View project</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <div id="project-note-2" class="project-feedback" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <div class="project-banner project-banner--3">
+              <span class="project-festive-tag" aria-hidden="true">💪 Tech &amp; Fit</span>
+              <div class="project-banner-graphic" aria-hidden="true">
+                <svg width="160" height="110" viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="24" y="14" width="46" height="82" rx="10" fill="var(--svg-glass-fill)" stroke="var(--svg-glass-stroke)" stroke-width="2"/>
+                  <rect x="34" y="26" width="26" height="46" rx="4" fill="var(--svg-glass-fill-strong)"/>
+                  <circle cx="47" cy="83" r="4" fill="var(--on-dark)"/>
+                  <path d="M88 74 L104 56 L118 64 L138 36" stroke="var(--teal)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="138" cy="36" r="6" fill="var(--gold)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Project 3: Tech &amp; Workout Advising</h3>
+              <p class="project-desc">
+                Helping others pick the right phones or computers and plan practical gym routines and targets.
+              </p>
+              <div class="project-tags">
+                <span class="tech-tag">Tech Advisory</span>
+                <span class="tech-tag">Fitness</span>
+                <span class="tech-tag">Planning</span>
+              </div>
+              <a href="#" class="project-btn" onclick="showProjectNote(event, 3)">
+                <span>View project</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <div id="project-note-3" class="project-feedback" aria-live="polite"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">
+            <span aria-hidden="true">⭐</span>
+            <span>Core Capabilities</span>
+          </div>
+          <h2 class="section-title">
+            <span class="section-title-accent" aria-hidden="true">🔔</span>
+            <span>My Skills</span>
+            <span class="section-title-accent" aria-hidden="true">❄️</span>
+          </h2>
+          <p class="section-subtitle">
+            Tools, creative workflows, and practical advisory skills that keep work and daily life streamlined.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-cell" tabindex="0" style="--float-delay: 0s;">
+            <div class="skill-icon-badge skill-icon-badge--red" aria-hidden="true">🎬</div>
+            <p class="skill-name">Video editing tools</p>
+          </div>
+
+          <div class="skill-cell" tabindex="0" style="--float-delay: 0.35s;">
+            <div class="skill-icon-badge skill-icon-badge--green" aria-hidden="true">📊</div>
+            <p class="skill-name">Office tools</p>
+          </div>
+
+          <div class="skill-cell" tabindex="0" style="--float-delay: 0.7s;">
+            <div class="skill-icon-badge skill-icon-badge--gold" aria-hidden="true">🎨</div>
+            <p class="skill-name">Design</p>
+          </div>
+
+          <div class="skill-cell" tabindex="0" style="--float-delay: 1.05s;">
+            <div class="skill-icon-badge skill-icon-badge--teal" aria-hidden="true">🤖</div>
+            <p class="skill-name">AI-assisted web building</p>
+          </div>
+
+          <div class="skill-cell" tabindex="0" style="--float-delay: 1.4s;">
+            <div class="skill-icon-badge skill-icon-badge--green" aria-hidden="true">🪴</div>
+            <p class="skill-name">Minimalist space management</p>
+          </div>
+
+          <div class="skill-cell" tabindex="0" style="--float-delay: 0.5s;">
+            <div class="skill-icon-badge skill-icon-badge--red" aria-hidden="true">📱</div>
+            <p class="skill-name">Gadget advising</p>
+          </div>
+
+          <div class="skill-cell" tabindex="0" style="--float-delay: 0.9s;">
+            <div class="skill-icon-badge skill-icon-badge--teal" aria-hidden="true">🏋️</div>
+            <p class="skill-name">Workout routine planning</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-block contact-section">
+      <div class="container">
+        <div class="contact-card">
+          <span class="contact-card-ornament contact-card-ornament--left" aria-hidden="true">🎄</span>
+          <span class="contact-card-ornament contact-card-ornament--right" aria-hidden="true">🎁</span>
+
+          <div class="section-eyebrow">
+            <span aria-hidden="true">✉️</span>
+            <span>Let's Connect</span>
+          </div>
+
+          <h2 class="contact-heading">Contact Me</h2>
+
+          <p class="contact-invite">
+            Feel free to reach out to chat about my work, minimalist workflows, gadget choices, or practical fitness planning.
+          </p>
+
+          <a href="mailto:agustinusyongki1@gmail.com" class="btn-email">
+            <span aria-hidden="true">📩</span>
+            <span>Email Me</span>
+          </a>
+
+          <p class="contact-email-display">agustinusyongki1@gmail.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-greeting">
+        <span aria-hidden="true">🎄</span>
+        <span>Wishing you a joyful, organized, and festive holiday season!</span>
+        <span aria-hidden="true">✨</span>
+      </p>
+      <p class="footer-copy">© <span id="footer-year">2026</span> 朱永華/Agustinus Yongki</p>
+      <a href="#top" class="back-to-top">
+        <span aria-hidden="true">↑</span>
+        <span>Back to Top</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('nav-toggle');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+      if (!menu || !btn) return;
+
+      const isOpen = menu.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      if (iconHamburger && iconClose) {
+        iconHamburger.style.display = isOpen ? 'none' : 'block';
+        iconClose.style.display = isOpen ? 'block' : 'none';
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('nav-toggle');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+      if (!menu || !btn) return;
+
+      menu.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (iconHamburger && iconClose) {
+        iconHamburger.style.display = 'block';
+        iconClose.style.display = 'none';
+      }
+    }
+
+    // Graceful avatar fallback if 1.jpg is not present in preview environment
+    function handleAvatarError(imgEl) {
+      if (!imgEl) return;
+      imgEl.style.display = 'none';
+      const fallback = document.getElementById('avatar-fallback');
+      if (fallback) {
+        fallback.style.display = 'flex';
+      }
+    }
+
+    // Inline project feedback for placeholder project buttons
+    function showProjectNote(event, projectNumber) {
+      if (event) event.preventDefault();
+      const notes = {
+        1: `Project 1 showcase: AI-assisted HTML, CSS, and JavaScript web workflows.`,
+        2: `Project 2 showcase: Intentional minimalism & clutter-free personal spaces.`,
+        3: `Project 3 showcase: Practical phone/PC selection & gym routine guidance.`
+      };
+      const target = document.getElementById(`project-note-${projectNumber}`);
+      if (target) {
+        target.textContent = notes[projectNumber] || `Project details coming soon.`;
+      }
+    }
+
+    // Smooth scrolling with fixed-navbar offset & current year initialization
+    document.addEventListener('DOMContentLoaded', function () {
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      const navLinks = document.querySelectorAll('a[href^="#"]');
+      const navbar = document.getElementById('navbar');
+      const navHeight = navbar ? navbar.offsetHeight : 68;
+
+      navLinks.forEach(function (link) {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+
+        link.addEventListener('click', function (e) {
+          const targetId = href.slice(1);
+          const targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+
+          e.preventDefault();
+          closeMobileMenu();
+
+          if (targetId === 'top') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+
+          const topPos = targetEl.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+          window.scrollTo({
+            top: Math.max(0, topPos),
+            behavior: 'smooth'
+          });
+        });
+      });
+
+      // Highlight active navigation link on scroll
+      const sections = [
+        document.getElementById('projects'),
+        document.getElementById('skills'),
+        document.getElementById('contact')
+      ].filter(Boolean);
+
+      window.addEventListener('scroll', function () {
+        const scrollPos = window.scrollY + navHeight + 60;
+        let activeId = '';
+
+        sections.forEach(function (sec) {
+          if (sec.offsetTop <= scrollPos) {
+            activeId = sec.id;
+          }
+        });
+
+        document.querySelectorAll('.nav-links .nav-link').forEach(function (el) {
+          const targetHref = el.getAttribute('href');
+          if (targetHref === `#${activeId}`) {
+            el.classList.add('is-active');
+          } else {
+            el.classList.remove('is-active');
+          }
+        });
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
